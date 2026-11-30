@@ -5,8 +5,15 @@ const bcrypt = require("bcrypt");
 
 const userSchema = new mongoose.Schema(
   {
-    firstName: { type: String, required: true, minLength: 4, maxxLength: 30 },
-    lastName: { type: String },
+    firstName: {
+      type: String,
+      required: true,
+      minLength: 4,
+      maxxLength: 30,
+    },
+    lastName: {
+      type: String,
+    },
     emailId: {
       type: String,
       required: true,
@@ -28,7 +35,10 @@ const userSchema = new mongoose.Schema(
         }
       },
     },
-    age: { type: Number, min: 18 },
+    age: {
+      type: Number,
+      min: 18,
+    },
     gender: {
       type: String,
       enum: {
