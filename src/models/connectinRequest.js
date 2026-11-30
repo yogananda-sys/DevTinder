@@ -4,6 +4,7 @@ const connectionRequestSchema = new mongoose.Schema(
   {
     fromUserId: {
       type: mongoose.Schema.Types.ObjectId,
+      ref: "User", // Reference to the User Schema/connection
       required: true,
     },
     toUserId: {
@@ -13,7 +14,7 @@ const connectionRequestSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: {
-        values: ["Interested", "Accepted", "Rejected", "Ignored"],
+        values: ["Ignored", "Interested", "Accepted", "Rejected"],
         message: `{VALUE} is not a valid status.`,
       },
     },
@@ -23,6 +24,7 @@ const connectionRequestSchema = new mongoose.Schema(
 
 // ConnectionRequest.find({fromUserId: 273478465864786587, toUserId: 273478465864786587})
 
+// Compound Index to ensure uniqueness of connection requests between two users
 connectionRequestSchema.index({ fromUserId: 1, toUserId: 1 });
 
 connectionRequestSchema.pre("save", function (next) {

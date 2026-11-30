@@ -130,6 +130,45 @@
 - schema.pre("save") function
 - Read more about indexes in MongoDB
 - Why do we need index in DB?
+- Answer: Indexes improve query performance by reducing the number of documents MongoDB needs to scan. However, indexes require additional - - storage and can slow down write operations because MongoDB must maintain the indexes whenever data changes.
+- Remember: Indexes make read operations faster, but they can make write operations slower.
 - What is the advantages and disadvantage of creating?
+
+  Advantages of creating indexes
+
+  Faster query execution: MongoDB can find documents without scanning the entire collection.
+
+  Improved search performance: Queries using indexed fields execute faster.
+
+  Efficient sorting: Indexes can help MongoDB sort documents without performing an in-memory sort.
+
+  Enforce uniqueness: Unique indexes prevent duplicate values.
+
+  userSchema.index({ email: 1 }, { unique: true });
+
+  Better application performance: Faster database queries can improve API response times.
+
+  Disadvantages of creating indexes
+
+  Additional storage: Indexes consume extra disk space.
+
+  Slower insert operations: MongoDB must update relevant indexes whenever a new document is inserted.
+
+  Slower update operations: If an indexed field changes, MongoDB must update its index.
+
+  Slower delete operations: MongoDB must remove the corresponding index entries.
+
+  Memory consumption: Frequently used indexes can consume RAM.
+
+  Index maintenance: Too many unnecessary indexes can increase database overhead.
+
 - Read this article about compound indexes - https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
 - ALWAYS THINK ABOUT CORNER CASES
+
+# ES-12 | ref, Populate & Thought Process Of APIs
+
+- Write code with proper validations for POST /request/review/:status/:requestId
+- Thought process - POST vs GET
+- Read about ref and populate https://mongoosejs.com/docs/populate.html
+- Create GET /user/requests/received with all the checks
+- Create GET GET /user/connections

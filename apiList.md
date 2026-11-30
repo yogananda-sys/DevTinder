@@ -18,7 +18,7 @@
 
 ## connectionRequestRouter
 
-- POST /request/send/:status/:userId 
+- POST /request/send/:status/:userId
 - POST /request/review/:status/:requestId
 
 - POST /likes/:userId
