@@ -16,7 +16,8 @@ const userAuth = async (req, res, next) => {
     const { token } = req.cookies;
     // Add your user authentication logic here
     if (!token) {
-      throw new Error("Token not found");
+      // throw new Error("Token not found");
+      return res.status(401).send("Unauthorized: Token not found");
     }
 
     const decodedToken = await jwt.verify(token, "DEV@Secret$951#");

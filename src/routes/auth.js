@@ -24,8 +24,15 @@ authRouter.post("/signup", async (req, res) => {
       password: passwordHash,
     });
 
-    await user.save();
-    res.send("User added to DB Successfully..");
+    const savedUser = await user.save();
+    const token = await user.getJWT();
+
+    res.cookie("token", token, {
+      sameSite: "strict", // Prevents CSRF attacks
+      maxAge: 8 * 24 * 60 * 60 * 1000, // Cookie expires in 8 days
+    });
+    res.json({ message: "User Added Successfully!", data: savedUser });
+    // res.send("User added to DB Successfully..");
   } catch (err) {
     res.status(400).send("ERROR : " + err.message);
   }
@@ -56,7 +63,8 @@ authRouter.post("/login", async (req, res) => {
       maxAge: 8 * 24 * 60 * 60 * 1000, // Cookie expires in 8 days
     });
 
-    res.send("Login successfull!");
+    // res.send("Login successfull!");
+    res.json(user);
   } catch (err) {
     res.status(400).send("ERROR : " + err.message);
   }
