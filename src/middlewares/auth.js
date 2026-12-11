@@ -20,7 +20,7 @@ const userAuth = async (req, res, next) => {
       return res.status(401).send("Unauthorized: Token not found");
     }
 
-    const decodedToken = await jwt.verify(token, "DEV@Secret$951#");
+    const decodedToken = await jwt.verify(token, process.env.JWT_SCECRET);
     const { userId } = decodedToken;
 
     const user = await User.findById(userId).exec();

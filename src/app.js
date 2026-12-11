@@ -10,6 +10,8 @@ const requestRouter = require("./routes/request");
 const userRouter = require("./routes/user");
 const cors = require("cors");
 
+require("dotenv").config();
+
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -28,7 +30,7 @@ app.use("/", userRouter);
 connectDB()
   .then(() => {
     console.log("Database connection is established");
-    app.listen(7777, () => {
+    app.listen(process.env.PORT, () => {
       console.log("Server is successfully listening on the port 7777....");
     });
   })
