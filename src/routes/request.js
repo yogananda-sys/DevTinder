@@ -6,13 +6,14 @@ const { userAuth } = require("../middlewares/auth");
 const ConnectionRequest = require("../models/connectinRequest");
 
 const User = require("../models/user");
+const sendEmail = require("../utils/sendEmail");
 
 requestRouter.post(
   "/request/send/:status/:toUserId",
   userAuth,
   async (req, res) => {
     try {
-      console.log("req.user", req.user.firstName + " " + req.user.lastName);
+      //console.log("req.user", req.user.firstName + " " + req.user.lastName);
       const fromUserId = req.user._id;
       const toUserId = req.params.toUserId;
       const status = req.params.status;
@@ -52,6 +53,13 @@ requestRouter.post(
       });
 
       const data = await connectionRequest.save();
+
+      const emailRes = await sendEmail.run(
+        "A new friend request from " + req.user.firstName,
+        req.user.firstName + " is " + status + " in " + toUser.firstName,
+      );
+      // console.log(emailRes);
+
       res.json({
         message: `${req.user.firstName} ${req.user.lastName} has sent a connection request to ${toUser.firstName} ${toUser.lastName} with status: ${status}`,
         data,
